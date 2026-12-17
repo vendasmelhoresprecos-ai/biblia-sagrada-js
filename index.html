@@ -1,43 +1,173 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPE html><html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="Portal oficial da Bíblia Sagrada JS — leitura, pesquisa e estudo das Escrituras.">
-<title>Bíblia Sagrada JS | Portal Oficial</title><link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header><div class="container"><nav>
-<a class="brand" href="index.html" aria-label="Bíblia Sagrada JS - início"><img src="assets/logo-biblia-sagrada-js.svg" alt="Bíblia Sagrada JS"></a>
-<div class="menu"><a href="#sobre">Sobre</a><a href="#recursos">Recursos</a><a href="atualizacoes.html">Atualizações</a><a href="#baixar">Baixar</a></div>
-</nav></div></header>
-<main>
-<section class="hero" id="inicio"><div class="container">
-<img class="hero-logo" src="assets/logo-biblia-sagrada-js.svg" alt="Bíblia Sagrada JS">
-<div class="eyebrow">Palavra • Estudo • Reflexão</div>
-<h1>A Palavra de Deus ao seu alcance</h1>
-<p class="lead">Um espaço para ler as Escrituras, pesquisar conteúdos bíblicos e aprofundar sua jornada de conhecimento da Palavra de Deus.</p>
-<div class="actions"><a class="button primary" href="#baixar">Conheça o aplicativo</a><a class="button secondary" href="#recursos">Explorar recursos</a></div>
-</div></section>
-<section id="sobre"><div class="container"><h2 class="title">Sobre o projeto</h2>
-<p class="intro">A Bíblia Sagrada JS foi idealizada para reunir leitura, pesquisa e ferramentas de estudo em uma experiência simples e organizada.</p>
-<div class="panel">Nosso propósito é facilitar o acesso às Escrituras e incentivar o estudo cuidadoso da Palavra de Deus. Este é o portal oficial de apresentação do aplicativo e divulgação de suas versões.</div>
-</div></section>
-<section id="recursos"><div class="container"><h2 class="title">Recursos do aplicativo</h2>
-<p class="intro">Conheça algumas das ferramentas do projeto. A disponibilidade de cada recurso depende da versão instalada.</p>
-<div class="cards">
-<article class="card"><h3>Leitura bíblica</h3><p>Leia as Escrituras em uma interface organizada e agradável.</p></article>
-<article class="card"><h3>Pesquisa bíblica</h3><p>Localize passagens e conteúdos para apoiar seus estudos.</p></article>
-<article class="card"><h3>Dicionário bíblico</h3><p>Consulte termos, personagens, lugares e assuntos do contexto bíblico.</p></article>
-<article class="card"><h3>Assistente de estudos</h3><p>Ferramenta de apoio a pesquisas e perguntas sobre temas bíblicos.</p></article>
-<article class="card"><h3>Estudos</h3><p>Organize e aprofunde temas das Escrituras.</p></article>
-<article class="card"><h3>Acesso offline</h3><p>Consulte conteúdos disponibilizados para uso offline no aplicativo.</p></article>
-</div></div></section>
-<section class="download" id="baixar"><div class="container"><h2 class="title">Baixe a Bíblia Sagrada JS</h2>
-<p class="intro">O link oficial para baixar o aplicativo será publicado depois da conferência da versão de distribuição.</p>
-<div class="panel"><h3 style="color:var(--gold)">DOWNLOAD EM PREPARAÇÃO</h3><p>Em breve, disponibilizaremos o APK oficial e as instruções de instalação. Não baixe arquivos de instalação de fontes não confirmadas.</p></div>
-</div></section>
-<section><div class="container"><h2 class="title">Fique por dentro</h2><p class="intro">Consulte as novidades e informações sobre as versões do aplicativo.</p><div class="actions"><a class="button secondary" href="atualizacoes.html">Ver atualizações</a><a class="button secondary" href="politica-de-privacidade.html">Política de privacidade</a></div></div></section>
-</main>
-<footer><strong>BÍBLIA SAGRADA JS</strong><div class="footer-links"><a href="politica-de-privacidade.html">Política de privacidade</a><a href="atualizacoes.html">Atualizações</a></div><p>Palavra • Estudo • Reflexão</p><p>© 2026 Bíblia Sagrada JS. Todos os direitos reservados.</p></footer>
-</body></html>
+<meta name="description" content="Portal oficial da Bíblia Sagrada JS — leitura, pesquisa e estudo das Escrituras."><title>Bíblia Sagrada JS | Portal Oficial</title><link rel="stylesheet" href="assets/style.css"><style>
+.hero {
+    padding: 90px 18px;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 7vw, 4.2rem);
+    margin: 22px 0;
+}
+
+.hero .lead {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.hero .eyebrow {
+    font-size: 1rem;
+    letter-spacing: .22em;
+}
+
+.hero .actions {
+    margin-top: 35px;
+}
+
+.section-divider {
+    width: 75px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto 30px;
+    border-radius: 5px;
+}
+
+.card {
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.download-box {
+    max-width: 750px;
+    margin: auto;
+}
+
+.download-box h3 {
+    font-size: 1.4rem;
+}
+
+@media(max-width:650px) {
+    .hero {
+        min-height: 530px;
+        padding: 65px 15px;
+    }
+
+    .hero .lead {
+        font-size: 1.05rem;
+    }
+}
+</style></head><body><header>
+<div class="container">
+<nav><a class="brand" href="index.html" aria-label="Bíblia Sagrada JS - início">
+<img src="assets/logo-biblia-sagrada-js.svg" alt="Bíblia Sagrada JS">
+</a><div class="menu">
+<a href="#sobre">Sobre</a>
+<a href="#recursos">Recursos</a>
+<a href="atualizacoes.html">Atualizações</a>
+<a href="#baixar">Baixar</a>
+</div></nav>
+</div>
+</header><main><section class="hero" id="inicio">
+<div class="container hero-content"><div class="eyebrow">
+PALAVRA • ESTUDO • REFLEXÃO
+</div><h1>
+A Palavra de Deus<br>
+ao seu alcance
+</h1><div class="section-divider"></div><p class="lead">
+Um espaço dedicado à leitura das Escrituras, à pesquisa bíblica e ao aprofundamento do conhecimento da Palavra de Deus.
+</p><div class="actions">
+<a class="button primary" href="#baixar">
+Conheça o aplicativo
+</a><a class="button secondary" href="#recursos">
+Explorar recursos
+</a>
+</div></div>
+</section><section id="sobre">
+<div class="container"><h2 class="title">Sobre o projeto</h2><div class="section-divider"></div><p class="intro">
+A Bíblia Sagrada JS foi idealizada para reunir leitura, pesquisa e ferramentas de estudo em uma experiência simples, organizada e agradável.
+</p><div class="panel">
+Nosso propósito é facilitar o acesso às Escrituras e incentivar o estudo cuidadoso da Palavra de Deus.<br><br>
+
+Este é o portal oficial de apresentação do aplicativo e divulgação de suas versões.
+
+</div></div>
+</section><section id="recursos">
+<div class="container"><h2 class="title">Recursos do aplicativo</h2><div class="section-divider"></div><p class="intro">
+Conheça algumas das ferramentas do projeto. A disponibilidade de cada recurso depende da versão instalada.
+</p><div class="cards"><article class="card">
+<h3>Leitura bíblica</h3>
+<p>
+Leia as Escrituras em uma interface organizada e agradável.
+</p>
+</article><article class="card">
+<h3>Pesquisa bíblica</h3>
+<p>
+Localize passagens e conteúdos para apoiar seus estudos.
+</p>
+</article><article class="card">
+<h3>Dicionário bíblico</h3>
+<p>
+Consulte termos, personagens, lugares e assuntos do contexto bíblico.
+</p>
+</article><article class="card">
+<h3>Assistente de estudos</h3>
+<p>
+Ferramenta de apoio a pesquisas e perguntas sobre temas bíblicos.
+</p>
+</article><article class="card">
+<h3>Estudos</h3>
+<p>
+Organize e aprofunde temas das Escrituras.
+</p>
+</article><article class="card">
+<h3>Acesso offline</h3>
+<p>
+Consulte conteúdos disponibilizados para uso offline no aplicativo.
+</p>
+</article></div>
+</div>
+</section><section class="download" id="baixar">
+<div class="container"><h2 class="title">Baixe a Bíblia Sagrada JS</h2><div class="section-divider"></div><p class="intro">
+Tenha acesso às ferramentas de leitura e estudo bíblico reunidas em um só aplicativo.
+</p><div class="panel download-box"><h3 style="color:var(--gold)">
+DOWNLOAD EM PREPARAÇÃO
+</h3><p>
+Estamos preparando a disponibilização oficial do aplicativo.
+</p><p>
+Em breve, publicaremos o APK oficial e as instruções de instalação.
+</p><p>
+Não baixe arquivos de instalação de fontes não confirmadas.
+</p></div></div>
+</section><section>
+<div class="container"><h2 class="title">Fique por dentro</h2><div class="section-divider"></div><p class="intro">
+Acompanhe as novidades, melhorias e informações sobre as versões do aplicativo.
+</p><div class="actions"><a class="button secondary" href="atualizacoes.html">
+Ver atualizações
+</a><a class="button secondary" href="politica-de-privacidade.html">
+Política de privacidade
+</a></div></div>
+</section></main><footer><strong>BÍBLIA SAGRADA JS</strong>
+
+<div class="footer-links">
+<a href="politica-de-privacidade.html">Política de privacidade</a>
+<a href="atualizacoes.html">Atualizações</a>
+</div><p>Palavra • Estudo • Reflexão</p><p>© 2026 Bíblia Sagrada JS. Todos os direitos reservados.</p></footer></body>
+</html>
