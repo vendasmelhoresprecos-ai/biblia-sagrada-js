@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+<title id="title">Bíblia Sagrada JS</title><desc id="desc">Símbolo de livro aberto com luz dourada e o nome Bíblia Sagrada JS.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5dfa0"/><stop offset="1" stop-color="#bd9144"/></linearGradient>
+ <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d8d0bd"/></linearGradient>
+</defs>
+<g transform="translate(28 22)">
+ <path d="M112 26 L112 146 C80 126 48 122 12 134 L12 30 C49 19 82 22 112 43Z" fill="url(#page)" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M112 43 C142 22 175 19 212 30 L212 134 C176 122 144 126 112 146Z" fill="url(#page)" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M112 43 V146" stroke="#b68b45" stroke-width="4"/>
+ <path d="M112 12 L112 0 M82 18 L70 0 M142 18 L154 0" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M34 58 Q68 49 91 65 M34 82 Q68 73 91 89 M134 65 Q158 49 190 58 M134 89 Q158 73 190 82" fill="none" stroke="#b5a98f" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="270" y="92" fill="#d7b66b" font-family="Georgia,serif" font-size="35" font-weight="bold" letter-spacing="1">BÍBLIA SAGRADA</text>
+<text x="270" y="157" fill="#ffffff" font-family="Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="8">JS</text>
+<text x="274" y="190" fill="#c2cbd6" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">PALAVRA • ESTUDO • REFLEXÃO</text>
+</svg>
