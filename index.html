@@ -1,154 +1,233 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="theme-color" content="#071426">
 
-<meta name="description" content="Bíblia Sagrada JS — leitura, pesquisa e estudo das Escrituras.">
+<meta name="description" content="Bíblia Sagrada JS. Leia, pesquise e aprofunde-se nas Escrituras.">
 
-<title>Bíblia Sagrada JS | Palavra, Estudo e Reflexão</title>
+<title>Bíblia Sagrada JS | Portal Oficial</title>
 
 <style>
+
 :root {
-  --navy: #071426;
-  --gold: #d7b66b;
-  --cream: #f4efe3;
-  --muted: #c2cbd6;
+    --navy: #071426;
+    --navy2: #102743;
+    --gold: #d7b66b;
+    --white: #ffffff;
+    --cream: #f4efe3;
+    --muted: #c2cbd6;
 }
 
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  background: var(--navy);
-  color: var(--cream);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    text-decoration: none;
+    color: inherit;
 }
 
-.wrap {
-  width: min(1100px, 92%);
-  margin: auto;
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: auto;
 }
+
+/* CABEÇALHO */
 
 header {
-  padding: 18px 0;
-  border-bottom: 1px solid #ffffff20;
-  background: #071426;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+    background: var(--navy);
+    border-bottom: 1px solid #ffffff20;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.brand {
-  font-weight: 800;
-  letter-spacing: .05em;
-  color: var(--gold);
-  font-size: 1.05rem;
+.logo {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  color: var(--muted);
+.menu {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
 }
+
+.menu a {
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--gold);
+}
+
+/* CAPA */
 
 .hero {
-  padding: 82px 0 70px;
-  text-align: center;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    #1a3b60 0%,
-    var(--navy) 68%
-  );
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+    radial-gradient(
+        ellipse at center top,
+        #1b4168,
+        var(--navy) 70%
+    );
+
+    padding: 80px 15px;
 }
 
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  font-weight: bold;
-  font-size: .8rem;
+.hero-content {
+    max-width: 850px;
 }
 
-h1 {
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  line-height: 1.06;
-  margin: 20px 0;
-  color: white;
+.subtitle {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
 }
 
-h1 span {
-  color: var(--gold);
+.hero h1 {
+    font-size: clamp(40px, 8vw, 76px);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 25px;
 }
 
-.lead {
-  max-width: 720px;
-  margin: 0 auto 28px;
-  color: var(--muted);
-  font-size: 1.12rem;
+.hero h1 span {
+    color: var(--gold);
 }
 
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
+.hero p {
+    color: var(--muted);
+    font-size: 20px;
+    max-width: 700px;
+    margin: auto auto 35px;
 }
 
-.btn {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-weight: bold;
-  border: 1px solid var(--gold);
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.primary {
-  background: var(--gold);
-  color: #101a28;
+.button {
+    display: inline-block;
+    padding: 15px 27px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid var(--gold);
+    transition: 0.3s;
 }
 
-.secondary {
-  color: var(--gold);
+.button-primary {
+    background: var(--gold);
+    color: var(--navy);
 }
+
+.button-secondary {
+    color: var(--gold);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+/* SEÇÕES */
 
 section {
-  padding: 62px 0;
+    padding: 75px 0;
 }
 
 .section-title {
-  text-align: center;
-  font-size: 2rem;
-  margin: 0 0 12px;
+    text-align: center;
+    font-size: 34px;
+    color: var(--white);
+    margin-bottom: 15px;
 }
 
-.section-sub {
-  text-align: center;
-  color: var(--muted);
-  max-width: 720px;
-  margin: 0 auto 32px;
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    max-width: 750px;
+    margin: 0 auto 40px;
+    font-size: 17px;
 }
 
-.grid
+/* SOBRE */
+
+.about-box {
+    background: var(--navy2);
+    border: 1px solid #d7b66b50;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* RECURSOS */
+
+.features {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.feature {
+    background: linear-gradient(
+        145deg,
+        #102743,
+        #0b1b30
+    );
+
+    border: 1px solid #d7b66b40;
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.feature h3 {
+    color: var(--gold);
+    font-size: 21px
