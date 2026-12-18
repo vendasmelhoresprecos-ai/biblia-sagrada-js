@@ -1,0 +1,91 @@
+name: Biblia Sagrada JS 3.7.2 - Compilar APK Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'BIBLIA-SAGRADA-JS-3.7.2-FONTE-CORRIGIDO.zip'
+      - '.github/workflows/android-apk-3.7.2.yml'
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_ZIP: BIBLIA-SAGRADA-JS-3.7.2-FONTE-CORRIGIDO.zip
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Extrair código-fonte
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$SOURCE_ZIP"
+          mkdir -p "$RUNNER_TEMP/biblia-js-source"
+          unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/biblia-js-source"
+          SOURCE_DIR="$RUNNER_TEMP/biblia-js-source/BIBLIA-SAGRADA-JS-3.7.2"
+          test -f "$SOURCE_DIR/app/build.gradle"
+          cp -a "$SOURCE_DIR"/. .
+      - name: Validar projeto
+        run: |
+          set -euo pipefail
+          grep -q "applicationId 'br.com.bibliasagrada.js'" app/build.gradle
+          grep -q 'versionCode 56' app/build.gradle
+          grep -q "versionName '3.7.2'" app/build.gradle
+          test -s app/src/main/assets/bible.json
+          test -s app/src/main/assets/index.html
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Preparar assinatura original
+        shell: bash
+        env:
+          KS: ${{ secrets.BIBLE_NEXUS_KEYSTORE_BASE64 }}
+          SP: ${{ secrets.BIBLE_NEXUS_STORE_PASSWORD }}
+          AL: ${{ secrets.BIBLE_NEXUS_KEY_ALIAS }}
+          KP: ${{ secrets.BIBLE_NEXUS_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KS" ] || [ -z "$SP" ] || [ -z "$KP" ]; then
+            echo '::error::Faltam secrets da chave original. Build interrompido para evitar APK incompatível.'
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/biblia-signing"
+          printf '%s' "$KS" | base64 --decode > "$RUNNER_TEMP/biblia-signing/release.jks"
+          test -s "$RUNNER_TEMP/biblia-signing/release.jks"
+          {
+            echo "BIBLE_NEXUS_KEYSTORE=$RUNNER_TEMP/biblia-signing/release.jks"
+            echo "BIBLE_NEXUS_STORE_PASSWORD=$SP"
+            echo "BIBLE_NEXUS_KEY_ALIAS=${AL:-biblia-nexus}"
+            echo "BIBLE_NEXUS_KEY_PASSWORD=$KP"
+          } >> "$GITHUB_ENV"
+      - name: Compilar release
+        run: gradle --no-daemon clean assembleRelease
+      - name: Verificar APK e resumo
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose "$APK"
+          sha256sum "$APK" | tee "$RUNNER_TEMP/apk-sha256.txt"
+          cat "$RUNNER_TEMP/apk-sha256.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Disponibilizar APK para teste
+        uses: actions/upload-artifact@v4
+        with:
+          name: Biblia-Sagrada-JS-3.7.2-APK-Release
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
