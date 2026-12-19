@@ -8,26 +8,35 @@
 <title>Bíblia Sagrada JS | Portal Oficial</title>
 <style>
 :root{--navy:#071426;--navy2:#102743;--gold:#d7b66b;--cream:#f4efe3;--muted:#c2cbd6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.7 Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.7 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
 header{position:sticky;top:0;z-index:20;background:#071426f5;border-bottom:1px solid #ffffff20;padding:14px 0}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.07em;color:var(--gold);font-size:1.05rem}
-.links{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}.links a:hover{color:var(--gold)}
+.links{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+.links a:hover{color:var(--gold)}
 .hero{text-align:center;padding:68px 0 60px;background:radial-gradient(ellipse at 50% 0%,#1a3b60 0%,var(--navy) 70%)}
 .hero-art{width:min(760px,100%);max-height:760px;object-fit:contain;border-radius:18px;border:1px solid #d7b66b66;box-shadow:0 18px 55px #0008}
-.hero-copy{max-width:760px;margin:28px auto 0}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-weight:bold;font-size:.8rem}
-h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;margin:12px 0;color:#fff}h1 span{color:var(--gold)}
+.hero-copy{max-width:760px;margin:28px auto 0}
+.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-weight:bold;font-size:.8rem}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;margin:12px 0;color:#fff}
+h1 span{color:var(--gold)}
 .lead{color:var(--muted);font-size:1.1rem;margin:0 auto 24px;max-width:720px}
 .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:9px;font-weight:bold;border:1px solid var(--gold)}
-.primary{background:var(--gold);color:#101a28}.secondary{color:var(--gold)}
-section{padding:62px 0}.section-title{text-align:center;font-size:clamp(1.7rem,4vw,2.25rem);margin:0 0 10px;color:#fff}
+.btn{display:inline-block;padding:12px 22px;border-radius:9px;font-weight:bold;border:1px solid var(--gold);cursor:pointer}
+.primary{background:var(--gold);color:#101a28}
+.secondary{color:var(--gold)}
+section{padding:62px 0}
+.section-title{text-align:center;font-size:clamp(1.7rem,4vw,2.25rem);margin:0 0 10px;color:#fff}
 .section-sub{text-align:center;color:var(--muted);max-width:760px;margin:0 auto 32px}
 .about,.notice{border:1px solid #d7b66b55;border-radius:14px;padding:22px;background:#10274366;color:var(--muted)}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:linear-gradient(145deg,#102743,#0b1b30);border:1px solid #d7b66b55;border-radius:14px;padding:20px}
-.card h3{color:var(--gold);margin:0 0 7px}.card p{color:var(--muted);margin:0}
+.card h3{color:var(--gold);margin:0 0 7px}
+.card p{color:var(--muted);margin:0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:start}
 .shot{margin:0;background:#102743;border:1px solid #d7b66b66;border-radius:15px;padding:10px;text-align:center;overflow:hidden}
 .shot img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;border-radius:9px;background:#071426}
@@ -39,29 +48,104 @@ section{padding:62px 0}.section-title{text-align:center;font-size:clamp(1.7rem,4
 .support-box{max-width:760px;margin:auto;text-align:center;padding:30px;border:1px solid #d7b66b99;border-radius:18px;background:linear-gradient(145deg,#102743,#0b1b30);box-shadow:0 15px 45px #0005}
 .pix-key{display:inline-block;margin:16px auto;padding:12px 18px;border:1px dashed var(--gold);border-radius:10px;color:#fff;font-size:1.2rem;letter-spacing:.06em;font-weight:bold}
 .pix-note{color:var(--muted);font-size:.92rem}
-.history{max-width:820px;margin:auto}.version{padding:18px 20px;margin:13px 0;border-left:3px solid var(--gold);border-radius:8px;background:#102743}
-.version h3{margin:0;color:var(--gold)}.version p{margin:7px 0 0;color:var(--muted)}
+.history{max-width:820px;margin:auto}
+.version{padding:18px 20px;margin:13px 0;border-left:3px solid var(--gold);border-radius:8px;background:#102743}
+.version h3{margin:0;color:var(--gold)}
+.version p{margin:7px 0 0;color:var(--muted)}
 footer{padding:28px 0;border-top:1px solid #ffffff20;color:var(--muted);text-align:center;font-size:.9rem}
-@media(max-width:650px){nav{justify-content:center}.brand{width:100%;text-align:center}.links{justify-content:center;gap:12px;font-size:.9rem}.hero{padding:42px 0}.hero-art{border-radius:12px}section{padding:48px 0}}
+
+/* BOTÃO FLUTUANTE DE APOIO */
+.support-float{
+position:fixed;
+right:18px;
+bottom:22px;
+z-index:1000;
+display:flex;
+align-items:center;
+gap:9px;
+padding:12px 17px;
+border-radius:999px;
+background:linear-gradient(135deg,#f0cf7b,#c99b3f);
+color:#101a28;
+font-weight:800;
+font-size:.95rem;
+border:2px solid #fff2c7;
+box-shadow:0 8px 26px #0009;
+text-decoration:none;
+transition:transform .2s,box-shadow .2s
+}
+.support-float:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px #000b
+}
+.support-float .heart{font-size:1.2rem}
+
+@media(max-width:650px){
+nav{justify-content:center}
+.brand{width:100%;text-align:center}
+.links{justify-content:center;gap:12px;font-size:.9rem}
+.hero{padding:42px 0}
+.hero-art{border-radius:12px}
+section{padding:48px 0}
+}
+@media(max-width:520px){
+.support-float{right:12px;bottom:14px;padding:11px 14px;font-size:.88rem}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap"><nav>
+
+<header>
+<div class="wrap">
+<nav>
 <a class="brand" href="#inicio">BÍBLIA SAGRADA JS</a>
-<div class="links"><a href="#sobre">Sobre</a><a href="#recursos">Recursos</a><a href="#galeria">Telas</a><a href="#baixar">Baixar</a><a href="#apoio">Apoiar</a><a href="atualizacoes.html">Atualizações</a></div>
-</nav></div></header>
+<div class="links">
+<a href="#sobre">Sobre</a>
+<a href="#recursos">Recursos</a>
+<a href="#galeria">Telas</a>
+<a href="#baixar">Baixar</a>
+<a href="#apoio">Apoiar</a>
+<a href="atualizacoes.html">Atualizações</a>
+</div>
+</nav>
+</div>
+</header>
+
+<!-- BOTÃO FIXO DE APOIO -->
+<a class="support-float" href="#apoio" aria-label="Apoie voluntariamente o projeto Bíblia Sagrada JS">
+<span class="heart">❤️</span>
+<span>Apoie este projeto</span>
+</a>
+
 <main>
-<section class="hero" id="inicio"><div class="wrap">
+
+<section class="hero" id="inicio">
+<div class="wrap">
 <img class="hero-art" src="assets/apresentacao-geral.png" alt="Apresentação visual da Bíblia Sagrada JS e do Professor JS">
-<div class="hero-copy"><div class="eyebrow">Palavra • Estudo • Reflexão</div>
+<div class="hero-copy">
+<div class="eyebrow">Palavra • Estudo • Reflexão</div>
 <h1>BÍBLIA SAGRADA <span>JS</span></h1>
 <p class="lead">Leia a Palavra, consulte o Dicionário Bíblico, prepare seus estudos e conte com o Professor JS como apoio em sua jornada de aprendizado.</p>
-<div class="actions"><a class="btn primary" href="#baixar">Baixar gratuitamente</a><a class="btn secondary" href="#galeria">Conhecer as telas</a></div></div>
-</div></section>
-<section id="sobre"><div class="wrap"><h2 class="section-title">A Palavra ao seu alcance</h2>
+<div class="actions">
+<a class="btn primary" href="#baixar">Baixar gratuitamente</a>
+<a class="btn secondary" href="#galeria">Conhecer as telas</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sobre">
+<div class="wrap">
+<h2 class="section-title">A Palavra ao seu alcance</h2>
 <p class="section-sub">Um aplicativo gratuito desenvolvido para reunir leitura bíblica e ferramentas práticas de estudo.</p>
-<div class="about">A Bíblia Sagrada JS foi criada para incentivar a leitura e o estudo cuidadoso das Escrituras, com recursos que ajudam a consultar, organizar e aprofundar o aprendizado bíblico.</div></div></section>
-<section id="recursos"><div class="wrap"><h2 class="section-title">Conheça os recursos</h2>
+<div class="about">A Bíblia Sagrada JS foi criada para incentivar a leitura e o estudo cuidadoso das Escrituras, com recursos que ajudam a consultar, organizar e aprofundar o aprendizado bíblico.</div>
+</div>
+</section>
+
+<section id="recursos">
+<div class="wrap">
+<h2 class="section-title">Conheça os recursos</h2>
 <p class="section-sub">Veja o que você encontra no aplicativo.</p>
 <div class="features">
 <article class="card"><h3>📖 Bíblia Completa</h3><p>Leia os livros e capítulos da Bíblia em uma interface confortável, com ajustes de leitura.</p></article>
@@ -69,8 +153,13 @@ footer{padding:28px 0;border-top:1px solid #ffffff20;color:var(--muted);text-ali
 <article class="card"><h3>📝 Caderno de Estudos</h3><p>Monte estudos, registre seu conteúdo, salve, baixe em formato editável, compartilhe e imprima.</p></article>
 <article class="card"><h3>👨‍🏫 Professor JS</h3><p>Receba orientações e consultas básicas para apoiar seu estudo bíblico. O professor informa quando não encontra uma resposta na base local.</p></article>
 <article class="card"><h3>⭐ Favoritos</h3><p>Guarde versículos importantes para encontrá-los novamente com facilidade.</p></article>
-</div></div></section>
-<section id="galeria"><div class="wrap"><h2 class="section-title">Veja o aplicativo por dentro</h2>
+</div>
+</div>
+</section>
+
+<section id="galeria">
+<div class="wrap">
+<h2 class="section-title">Veja o aplicativo por dentro</h2>
 <p class="section-sub">Capturas reais das telas da Bíblia Sagrada JS.</p>
 <div class="gallery">
 <figure class="shot"><img src="assets/tela-inicial.jpg" alt="Tela inicial do aplicativo"><figcaption>Tela inicial<small>Uma visão geral do aplicativo.</small></figcaption></figure>
@@ -78,29 +167,87 @@ footer{padding:28px 0;border-top:1px solid #ffffff20;color:var(--muted);text-ali
 <figure class="shot"><img src="assets/dicionario-biblico.jpg" alt="Dicionário Bíblico"><figcaption>Dicionário Bíblico<small>Consulte termos e seus significados.</small></figcaption></figure>
 <figure class="shot"><img src="assets/caderno-estudos.jpg" alt="Caderno de Estudos"><figcaption>Caderno de Estudos<small>Crie, salve, compartilhe e imprima seus estudos.</small></figcaption></figure>
 <figure class="shot"><img src="assets/professor-js.jpg" alt="Professor JS no aplicativo"><figcaption>Professor JS<small>Orientações e consultas básicas de estudo bíblico.</small></figcaption></figure>
-</div></div></section>
-<section class="download" id="baixar"><div class="wrap"><h2 class="section-title">Baixe gratuitamente</h2>
+</div>
+</div>
+</section>
+
+<section class="download" id="baixar">
+<div class="wrap">
+<h2 class="section-title">Baixe gratuitamente</h2>
 <p class="section-sub">A Bíblia Sagrada JS é gratuita. Baixe o APK pelo portal oficial.</p>
-<div class="downloadbox"><h3>BÍBLIA SAGRADA JS — VERSÃO 3.7.2</h3>
+<div class="downloadbox">
+<h3>BÍBLIA SAGRADA JS — VERSÃO 3.7.2</h3>
 <p>Aplicativo Android • Download gratuito</p>
 <a class="btn primary" href="downloads/app-release.apk" download>⬇ Baixar aplicativo APK</a>
-<p class="pix-note">Se o Android solicitar, autorize a instalação de aplicativos desta fonte nas configurações do aparelho.</p></div></div></section>
-<section id="apoio"><div class="wrap"><h2 class="section-title">Apoie este projeto</h2>
+<p class="pix-note">Se o Android solicitar, autorize a instalação de aplicativos desta fonte nas configurações do aparelho.</p>
+</div>
+</div>
+</section>
+
+<section id="apoio">
+<div class="wrap">
+<h2 class="section-title">Apoie este projeto</h2>
 <p class="section-sub">O aplicativo é gratuito. Se ele for útil para seus estudos e você desejar contribuir, seu apoio voluntário ajudará na continuidade e evolução do projeto.</p>
-<div class="support-box"><h3 style="color:var(--gold);margin-top:0">❤️ Sua contribuição é voluntária</h3>
+<div class="support-box">
+<h3 style="color:var(--gold);margin-top:0">❤️ Sua contribuição é voluntária</h3>
 <p>Não é necessário pagar para baixar ou utilizar o aplicativo. Apoie somente se puder e desejar.</p>
-<div class="pix-key" id="pixKey">75997123159</div><br>
+<div class="pix-key" id="pixKey">75997123159</div>
+<br>
 <button class="btn primary" type="button" onclick="copyPix()">Copiar chave Pix</button>
-<p class="pix-note" id="pixStatus" aria-live="polite">Chave Pix por telefone.</p></div></div></section>
-<section id="versoes"><div class="wrap"><h2 class="section-title">Histórico de versões</h2>
+<p class="pix-note" id="pixStatus" aria-live="polite">Chave Pix por telefone.</p>
+</div>
+</div>
+</section>
+
+<section id="versoes">
+<div class="wrap">
+<h2 class="section-title">Histórico de versões</h2>
 <p class="section-sub">Acompanhe as versões e melhorias do aplicativo.</p>
-<div class="history"><article class="version"><h3>Versão 3.7.2 — Disponível</h3><p>Versão atual disponibilizada para download neste portal.</p></article>
-<article class="version"><h3>Versões anteriores</h3><p>Consulte a página de atualizações para acompanhar o histórico do projeto.</p></article></div></div></section>
-<section id="suporte"><div class="wrap"><h2 class="section-title">Informações</h2><p class="section-sub">Este é o portal oficial de apresentação e distribuição da Bíblia Sagrada JS.</p>
-<div class="notice">A Bíblia Sagrada JS é disponibilizada gratuitamente. O apoio via Pix é opcional e não oferece funcionalidades extras nem altera o acesso ao aplicativo.</div></div></section>
+<div class="history">
+<article class="version"><h3>Versão 3.7.2 — Disponível</h3><p>Versão atual disponibilizada para download neste portal.</p></article>
+<article class="version"><h3>Versões anteriores</h3><p>Consulte a página de atualizações para acompanhar o histórico do projeto.</p></article>
+</div>
+</div>
+</section>
+
+<section id="suporte">
+<div class="wrap">
+<h2 class="section-title">Informações</h2>
+<p class="section-sub">Este é o portal oficial de apresentação e distribuição da Bíblia Sagrada JS.</p>
+<div class="notice">A Bíblia Sagrada JS é disponibilizada gratuitamente. O apoio via Pix é opcional e não oferece funcionalidades extras nem altera o acesso ao aplicativo.</div>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap"><strong>BÍBLIA SAGRADA JS</strong><br>Palavra • Estudo • Reflexão<br>© 2026 Bíblia Sagrada JS. Todos os direitos reservados.</div></footer>
+
+<footer>
+<div class="wrap">
+<strong>BÍBLIA SAGRADA JS</strong><br>
+Palavra • Estudo • Reflexão<br>
+© 2026 Bíblia Sagrada JS. Todos os direitos reservados.
+</div>
+</footer>
+
 <script>
-function copyPix(){const key=document.getElementById('pixKey').textContent.trim();const status=document.getElementById('pixStatus');if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(key).then(()=>status.textContent='Chave Pix copiada! Abra seu banco e escolha Pix copia e cola/transferência por chave.').catch(()=>status.textContent='Não foi possível copiar automaticamente. Selecione e copie a chave exibida.');}else{const range=document.createRange();range.selectNodeContents(document.getElementById('pixKey'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='Chave selecionada. Toque em Copiar no seu aparelho.';}}
+function copyPix(){
+const key=document.getElementById('pixKey').textContent.trim();
+const status=document.getElementById('pixStatus');
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(key).then(()=>{
+status.textContent='Chave Pix copiada! Abra seu banco e escolha Pix por chave.';
+}).catch(()=>{
+status.textContent='Não foi possível copiar automaticamente. Selecione e copie a chave exibida.';
+});
+}else{
+const range=document.createRange();
+range.selectNodeContents(document.getElementById('pixKey'));
+const sel=window.getSelection();
+sel.removeAllRanges();
+sel.addRange(range);
+status.textContent='Chave selecionada. Toque em Copiar no seu aparelho.';
+}
+}
 </script>
-</body></html>
+
+</body>
+</html>
