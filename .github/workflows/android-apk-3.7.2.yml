@@ -17,9 +17,11 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+
       - name: Extrair código-fonte
         shell: bash
         run: |
@@ -30,6 +32,7 @@ jobs:
           SOURCE_DIR="$RUNNER_TEMP/biblia-js-source/BIBLIA-SAGRADA-JS-3.7.2"
           test -f "$SOURCE_DIR/app/build.gradle"
           cp -a "$SOURCE_DIR"/. .
+
       - name: Validar projeto
         run: |
           set -euo pipefail
@@ -38,17 +41,23 @@ jobs:
           grep -q "versionName '3.7.2'" app/build.gradle
           test -s app/src/main/assets/bible.json
           test -s app/src/main/assets/index.html
+
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+
       - name: Preparar assinatura original
         shell: bash
         env:
@@ -71,8 +80,10 @@ jobs:
             echo "BIBLE_NEXUS_KEY_ALIAS=${AL:-biblia-nexus}"
             echo "BIBLE_NEXUS_KEY_PASSWORD=$KP"
           } >> "$GITHUB_ENV"
+
       - name: Compilar release
         run: gradle --no-daemon clean assembleRelease
+
       - name: Verificar APK e resumo
         shell: bash
         run: |
@@ -82,6 +93,7 @@ jobs:
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose "$APK"
           sha256sum "$APK" | tee "$RUNNER_TEMP/apk-sha256.txt"
           cat "$RUNNER_TEMP/apk-sha256.txt" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Disponibilizar APK para teste
         uses: actions/upload-artifact@v4
         with:
